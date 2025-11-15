@@ -199,6 +199,30 @@ Or directly:
 python red_bus_demo.py
 ```
 
+## Deployment Strategy
+
+**🚀 For production deployment strategy using ArgoCD with canary rollouts (5% → 10% → 20% → 50% → 100%) for services and canary validation → full switch (0% → 100%) for consumers, see [DEPLOYMENT.md](DEPLOYMENT.md)**
+
+The deployment guide includes:
+- ArgoCD-based GitOps deployment configuration
+- Canary rollout strategy for service pods (gradual traffic increase)
+- Consumer deployment strategy (canary pods validation → full switch)
+- Monitoring and automated rollback mechanisms
+- Production-ready Kubernetes manifests
+
+### Key Deployment Strategies
+
+**Services:**
+- Canary rollout: 5% → 10% → 20% → 50% → 100% traffic progression
+- Gradual traffic increase with monitoring pauses
+- Automated analysis for promotion decisions
+
+**Consumers:**
+- Canary pods: Deploy 1-2 pods in same consumer group for verification
+- Real production validation: Canary pods process real events from assigned partitions
+- Full switch: Single 0% → 100% switch after canary validation
+- No duplicate processing: Same consumer group ensures each event processed once
+
 ## Step-by-Step Guide (HOWTO.md)
 
 **📖 For detailed step-by-step instructions on how to use the demo, create custom journeys, make bookings, and verify custom test cases, see [HOWTO.md](HOWTO.md)**
